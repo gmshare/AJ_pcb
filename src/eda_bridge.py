@@ -12,6 +12,7 @@
 """
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -19,13 +20,27 @@ from pathlib import Path
 
 CLI = "lceda-pro"  # 国内版；海外版 easyeda-pro
 
+# 用户目录安装（无需 sudo）：/home/aeolos/bin/lceda-pro -> /opt/apps 风格的本地副本
+_USER_BIN = str(Path.home() / "bin")
+
 
 def find_cli() -> str:
-    """定位 CLI，找不到返回空串。"""
-    return shutil.which(CLI) or ""
+    """定位 CLI：先找 PATH，再找 ~/bin（免 sudo 安装位置）。"""
+    found = shutil.which(CLI)
+    if found:
+        return found
+    local = str(Path(_USER_BIN) / CLI)
+    return local if Path(local).exists() else ""
+
+
+def _ensure_path():
+    """把 ~/bin 加入 PATH，确保 CLI 子进程能找到依赖。"""
+    if _USER_BIN not in os.environ.get("PATH", ""):
+        os.environ["PATH"] = _USER_BIN + os.pathsep + os.environ.get("PATH", "")
 
 
 def _run(args: list, timeout: int = 120) -> dict:
+    _ensure_path()
     cli = find_cli()
     if not cli:
         return {"ok": False, "error": f"未找到 {CLI}，请安装嘉立创EDA专业版 4.1.70+（CLI 内置于桌面客户端）"}
