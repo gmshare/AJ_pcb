@@ -1,0 +1,7 @@
+# 脱敏后的真实串口日志片段：模型文件覆盖 SPIFFS 区
+ESP-ROM:esp32s3-20210327
+E (300) esp_core_dump_flash: No core dump partition found!
+E (273) SPIFFS: mount failed, -10025
+[STORE] SPIFFS 挂载失败（不格式化）
+[STORE] init NVS=1 FS=0
+[AUDIO] 引脚 BCLK=5 LRC=6 DIN=4

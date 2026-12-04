@@ -1,0 +1,4 @@
+# 脱敏后的网表片段（旧引脚，未同步）
+I2S_LRC : GPIO4
+I2S_BCLK : GPIO5
+I2S_DIN : GPIO6
